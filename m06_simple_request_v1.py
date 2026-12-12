@@ -12,7 +12,7 @@ try:
         model=MODEL,
         messages=MESSAGES,
         temperature=TEMPERATURE,
-        max_tokens=MAX_TOKENS
+        max_completion_tokens=MAX_TOKENS
     )
 except Exception as e:
     print("Ошибка вызова:", type(e).__name__, e)

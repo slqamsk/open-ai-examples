@@ -12,7 +12,7 @@ try:
         model=MODEL,
         messages=MESSAGES,
         temperature=TEMPERATURE,
-        max_tokens=MAX_TOKENS
+        max_completion_tokens=MAX_TOKENS
     )
 except Exception as e:
     print("Ошибка вызова:", type(e).__name__, e)
@@ -31,7 +31,7 @@ for m in MESSAGES:
 print(f"base_url:      {client.base_url}")     # ← из client
 print(f"model:         {MODEL}")                # ← из константы
 print(f"temperature:   {TEMPERATURE}")          # ← из константы
-print(f"max_tokens:    {MAX_TOKENS}")           # ← из константы
+print(f"max_completion_tokens:    {MAX_TOKENS}")           # ← из константы
 
 print("=" * 60)
 print("ПАРАМЕТРЫ ОТВЕТА")
