@@ -1,19 +1,18 @@
-from openai import OpenAI; import json; import jsonschema
-MODEL = "qwen2.5:3b"; TEMPERATURE = 1.9; MAX_TOKENS = 300
+from openai import OpenAI; import json; import jsonschema; import os; from dotenv import load_dotenv
+
+API_KEY = "ollama"
+MODEL = "qwen2.5:3b"
 BASE_URL = "http://localhost:11434/v1"
-API_KEY = "ollama" # Не требуется для работы, но требуется для синтаксиса команды OpenAI
+
+TEMPERATURE = 0.2; MAX_TOKENS = 300
 MESSAGES = [
     {"role": "system", "content": "Ты — QA-инженер. Возвращай только JSON, без пояснений."},
     {"role": "user",   "content": 'Сгенерируй 2 юзеров. Пример: [{"name": "Ян Бонд", "email": "yan@mail.ru"}]'}
 ]
 client = OpenAI(base_url=BASE_URL, api_key=API_KEY)
 try:
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=MESSAGES,
-        temperature=TEMPERATURE,
-        max_completion_tokens=MAX_TOKENS
-    )
+    response = client.chat.completions.create(model=MODEL, messages=MESSAGES,
+        temperature=TEMPERATURE, max_tokens=MAX_TOKENS, reasoning_effort="none")
 except Exception as e:
     print("Ошибка вызова:", type(e).__name__, e)
     raise SystemExit(1)
@@ -28,17 +27,17 @@ print("=" * 60)
 for m in MESSAGES:
     print(f"role={m['role']}, len={len(m['content'])}")
     print(f"       {m['content']}")
-print(f"base_url:      {client.base_url}")     # ← из client
-print(f"model:         {MODEL}")                # ← из константы
-print(f"temperature:   {TEMPERATURE}")          # ← из константы
-print(f"max_completion_tokens:    {MAX_TOKENS}")           # ← из константы
+print(f"base_url:      {client.base_url}")
+print(f"model:         {MODEL}")
+print(f"temperature:   {TEMPERATURE}")
+print(f"max_completion_tokens:    {MAX_TOKENS}")
 
 print("=" * 60)
 print("ПАРАМЕТРЫ ОТВЕТА")
 print("=" * 60)
 print(f"id:                       {response.id}")
 print(f"created:                  {response.created}")
-print(f"model (факт. ответа):     {response.model}")   # ← из response
+print(f"model (факт. ответа):     {response.model}")
 print(f"finish_reason:            {response.choices[0].finish_reason}")
 
 print("-" * 60)
