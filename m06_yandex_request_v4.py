@@ -9,7 +9,7 @@ if not API_KEY or not YANDEX_FOLDER_ID:
 # Доступные модели: glm-5.4, deepseek-v4.1-flash, qwen3.6-35b-a3b, aliceai-llm-flash, aliceai-llm, yandexgpt-5.1, yandexgpt-5-pro
 MODEL = f"gpt://{YANDEX_FOLDER_ID}/qwen3.6-35b-a3b"
 BASE_URL = "https://ai.api.cloud.yandex.net/v1"
-
+EFFORT = "low" if "glm-5.4" in MODEL else "none"
 TEMPERATURE = 0.2; MAX_TOKENS = 300
 MESSAGES = [
     {"role": "system", "content": "Ты — QA-инженер. Возвращай только JSON, без пояснений."},
@@ -18,7 +18,7 @@ MESSAGES = [
 client = OpenAI(base_url=BASE_URL, api_key=API_KEY)
 try:
     response = client.chat.completions.create(model=MODEL, messages=MESSAGES,
-        temperature=TEMPERATURE, max_tokens=MAX_TOKENS, reasoning_effort="none")
+        temperature=TEMPERATURE, max_tokens=MAX_TOKENS, reasoning_effort=EFFORT)
 except Exception as e:
     print("Ошибка вызова:", type(e).__name__, e)
     raise SystemExit(1)
