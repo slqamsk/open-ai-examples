@@ -1,7 +1,7 @@
 from openai import OpenAI; import json; import jsonschema; import os; from dotenv import load_dotenv
 
 API_KEY = "ollama"
-MODEL = "qwen2.5:3b"
+MODEL = "qwen2.5-coder:7b"
 BASE_URL = "http://localhost:11434/v1"
 
 TEMPERATURE = 0.2; MAX_TOKENS = 300
