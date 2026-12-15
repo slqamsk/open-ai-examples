@@ -18,7 +18,7 @@ file_handler.setFormatter(
 logger.addHandler(file_handler)
 
 API_KEY = "ollama"
-MODEL = "qwen2.5:3b"
+MODEL = "gemma4:e4b"
 BASE_URL = "http://localhost:11434/v1"
 
 TEMPERATURE = 0.2

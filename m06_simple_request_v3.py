@@ -4,10 +4,10 @@ API_KEY = "ollama"
 MODEL = "qwen2.5:3b"
 BASE_URL = "http://localhost:11434/v1"
 
-TEMPERATURE = 0.2; MAX_TOKENS = 300
+TEMPERATURE = 0.2; MAX_TOKENS = -1
 MESSAGES = [
     {"role": "system", "content": "Ты — QA-инженер. Возвращай только JSON, без пояснений."},
-    {"role": "user",   "content": 'Сгенерируй 2 юзеров. Пример: [{"name": "Ян Бонд", "email": "yan@mail.ru"}]'}
+    {"role": "user",   "content": 'Сгенерируй 2 юзеров. Пример: [{"name": "Ян Бонд", "email": "yan@mail.ru", "tel": "+79991234567"}]'}
 ]
 client = OpenAI(base_url=BASE_URL, api_key=API_KEY)
 try:

@@ -18,7 +18,7 @@ MESSAGES = [
 client = OpenAI(base_url=BASE_URL, api_key=API_KEY)
 try:
     response = client.chat.completions.create(model=MODEL, messages=MESSAGES,
-        temperature=TEMPERATURE, max_tokens=MAX_TOKENS, reasoning_effort="none")
+        temperature=TEMPERATURE,  reasoning_effort="none")
 except Exception as e:
     print("Ошибка вызова:", type(e).__name__, e)
     raise SystemExit(1)

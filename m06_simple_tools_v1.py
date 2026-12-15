@@ -3,7 +3,7 @@ import json
 import datetime
 
 API_KEY = "ollama"
-MODEL = "qwen2.5-coder:7b"
+MODEL = "qwen2.5:3b"
 BASE_URL = "http://localhost:11434/v1"
 
 TEMPERATURE = 0.2

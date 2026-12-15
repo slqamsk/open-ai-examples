@@ -1,10 +1,10 @@
 from openai import OpenAI; import json; import jsonschema; import os; from dotenv import load_dotenv
 
 API_KEY = "ollama"
-MODEL = "qwen2.5-coder:7b"
+MODEL = "qwen2.5:3b"
 BASE_URL = "http://localhost:11434/v1"
 
-TEMPERATURE = 0.2; MAX_TOKENS = 300
+TEMPERATURE = 0.2; MAX_TOKENS = -1
 MESSAGES = [
     {"role": "system", "content": "Ты — QA-инженер."},
     {"role": "user",   "content": "Предложи 3 тест-кейса для формы логина."}
